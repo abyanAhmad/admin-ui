@@ -11,7 +11,7 @@ function App() {
   const myRouter = createBrowserRouter([
     {
       path: "/",
-      element: <PageDashboard />,
+      element: <DashboardPage />,
       errorElement: <ErrorPage />,
     },
     {
