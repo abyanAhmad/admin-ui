@@ -20,8 +20,12 @@ import TransportSVG from "../../assets/icons/Trasnport.svg?react";
 import ArrowRightSVG from "../../assets/icons/arrow-right.svg?react";
 import ArrowDownSVG from "../../assets/icons/Downarrow.svg?react";
 import ArrowUpSVG from "../../assets/icons/Uparrow.svg?react";
+import ArrowUpRightSVG from "../../assets/icons/arrow-up-right.svg?react";
+import EditSVG from "../../assets/icons/edit.svg?react";
 import MastercardSVG from "../../assets/icons/Mastercard-Logo.svg?react";
 import VisaSVG from "../../assets/icons/Visa_Logo.svg?react";
+import TargetSVG from "../../assets/icons/target.svg?react";
+import AwardSVG from "../../assets/icons/Award.svg?react";
 
 const createIcon =
   (SVG) =>
@@ -39,8 +43,8 @@ const Icon = {
   Detail: createIcon(DetailSVG),
   ChevronRight: createIcon(ChevronRightSVG),
   Logout: createIcon(LogoutSVG),
-  Adobe: (props) => <AdobeSVG width={75} height={20} {...props} />,
-  Figma: (props) => <FigmaSVG width={75} height={25} {...props} />,
+  Adobe: createIcon(AdobeSVG),
+  Figma: createIcon(FigmaSVG),
   Food: createIcon(FoodSVG),
   Gamepad: createIcon(GamepadSVG),
   House: createIcon(HouseSVG),
@@ -51,8 +55,12 @@ const Icon = {
   ArrowRight: createIcon(ArrowRightSVG),
   ArrowDown: createIcon(ArrowDownSVG),
   ArrowUp: createIcon(ArrowUpSVG),
-  Mastercard: (props) => <MastercardSVG {...props} />,
-  Visa: (props) => <VisaSVG {...props} />,
+  Edit: createIcon(EditSVG),
+  Mastercard: createIcon(MastercardSVG),
+  Visa: createIcon(VisaSVG),
+  Target: createIcon(TargetSVG),
+  Award: createIcon(AwardSVG),
+  ArrowUpRight: createIcon(ArrowUpRightSVG),
 };
 
 export default Icon;
