@@ -2,19 +2,16 @@ import React from "react";
 import Card from "../Elements/Card";
 import Icon from "../Elements/Icon";
 import CompositionExample from "../Elements/CompositionExample";
+import CircularProgress from '@mui/material/CircularProgress';
 
 function CardGoal(props) {
-  const { data } = props;
-  const presentAmount = data.present_amount ?? data.presentAmount ?? 0;
-  const targetAmount = data.target_amount ?? data.targetAmount ?? 0;
+  const { data = {} } = props;
+  const presentAmount = data?.present_amount ?? data?.presentAmount ?? 0;
+  const targetAmount = data?.target_amount ?? data?.targetAmount ?? 0;
   const chartValue = targetAmount ? (presentAmount / targetAmount) * 100 : 0;
 
-  return (
-    <>
-      <Card
-        title="Goals"
-        				desc={
-					<div className="p-2">
+  const chartData = (
+	<div className="p-2">
 	          <div className="flex justify-between items-center">
 	            <div className="flex">
 	              <span className="text-2xl font-bold me-4">
@@ -59,8 +56,22 @@ function CardGoal(props) {
 	            </div>
 	          </div>
 	        </div>
+  );
+
+  return (
+    <>
+      <Card title="Goals" 
+	  				desc={
+          Object.keys(data || {}).length === 0 ? (
+	         						<div className="flex flex-col justify-center items-center h-full text-primary">
+              <CircularProgress color="inherit" size={50} enableTrackSlot />
+              Loading Data
+            </div>
+          ) : (
+            chartData
+          )
         }
-      />
+	  />
     </>
   );
 }
